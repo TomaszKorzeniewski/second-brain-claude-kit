@@ -1,6 +1,6 @@
 {
   "_opis": "Twoje dopasowanie kitu. Ten plik żyje w vaulcie jako .kit/konfiguracja.json i NIGDY nie jest nadpisywany przez aktualizację skilli. Tworzy go rozmowa startowa, zmienia skill kit-aktualizacja albo Ty ręcznie. Klucze zaczynające się od _ to komentarze.",
-  "wersja_kitu": "2.2.0",
+  "wersja_kitu": "2.3.1",
   "utworzono": "RRRR-MM-DD",
 
   "_onboarding": "Postęp rozmowy startowej. Dzięki temu przerwana rozmowa wraca do właściwego bloku, a skończona otwiera menu zamiast wywiadu od nowa.",

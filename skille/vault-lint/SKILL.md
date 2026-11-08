@@ -30,10 +30,12 @@ bo czytanie wszystkich notatek kosztowałoby więcej, niż ten przegląd jest wa
 |---|---|
 | martwe linki | `[[...]]` wskazuje na notatkę, której nie ma |
 | sieroty | do notatki nie prowadzi żaden link (poza dziennikiem, inboxem i archiwum) |
-| nieaktualne | notatka nieruszana dłużej niż `lint.dni_nieaktualne` (domyślnie 90 dni) |
+| nieaktualne | najnowsza data zapisana w notatce (`data:`, `aktualizacja:`, `**Data:**`, nagłówek z datą) starsza niż `lint.dni_nieaktualne` (domyślnie 90 dni); bez daty w notatce liczy się mtime pliku, a raport mówi, ile takich było |
 | szkice | marker TODO, SZKIC albo „do uzupełnienia” na starcie treści lub w tytule |
 | sprzeczności | ta sama znana liczba opisana różnie w różnych notatkach |
 | pojęcia bez strony | ten sam martwy link w 2+ notatkach: temat wraca, a nie ma strony; propozycja, nie błąd |
+
+Dodatkowe flagi: `--today RRRR-MM-DD` (dzień odniesienia) i `--stale-days N` (próg na jedno uruchomienie). Notatki wejściowe (mapy, indeksy, `HOT.md`, `CLAUDE.md`, `README.md`) nie są sierotami ani nieaktualne z definicji. Kod w `` `...` `` nie jest czytany jako link.
 
 Pomija foldery ukryte (`.obsidian`, `.kit`, kopie zapasowe) i `_kwarantanna`.
 

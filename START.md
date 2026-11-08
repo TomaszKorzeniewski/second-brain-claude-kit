@@ -58,7 +58,7 @@ Powiedz człowiekowi, który tryb wybrałeś i ile to potrwa (NOWY: 30 do 45 min
 
 ## Krok 2. Instalacja albo aktualizacja skilli
 
-**Które skille.** Podstawa, bez instalowania czegokolwiek: `zapisz`, `vault-hot`, `vault-ask`,
+**Które skille.** Podstawa, bez Pythona i bez terminala (skille i tak się wgrywa, to jest ten krok): `zapisz`, `vault-hot`, `vault-ask`,
 `przetworz-zrodlo`, `kit-aktualizacja`. W trybie AKTUALIZACJA: te, które człowiek już ma, plus
 `kit-aktualizacja`, jeśli go brak. Skille z wersji zaawansowanej (`vault-embed`, `vault-lint`,
 `hot-slim`) tylko na wyraźną prośbę albo po rozmowie startowej, bo wymagają Pythona.
@@ -67,7 +67,7 @@ Wybierz pierwszą działającą drogę:
 
 **Droga A, karta do kliknięcia (Cowork i aplikacja, jeśli masz takie narzędzie).** Pobierz
 `skille/<nazwa>/SKILL.md` z plików surowych i zaproponuj każdy skill do zapisania w całości,
-bez zmian (nazwa i opis z nagłówka pliku). Najwyżej 3 skille na jedną kartę. Powiedz: „Kliknij
+bez zmian (nazwa i opis z nagłówka pliku). Najwyżej 3 skille na jedną kartę. Karta przenosi sam `SKILL.md`, bez folderu `kod/`: skill działa wtedy w trybie podstawowym (bez skryptów), co dla `zapisz`, `vault-hot`, `vault-ask`, `przetworz-zrodlo` i `kit-aktualizacja` wystarcza. **Skille wersji zaawansowanej (`vault-embed`, `vault-lint`, `hot-slim`) oraz tryb zaawansowany `vault-ask` i `kit-aktualizacja` mają skrypty w `kod/`: instaluj je drogą B albo C (zip niesie cały folder), nigdy kartą.** Powiedz: „Kliknij
 Zapisz przy każdym skillu na karcie.” Przy aktualizacji karta zastępuje starą wersję. Stary skill
 pochodzi z pluginu (karta go nie podmieni)? Powiedz to wprost i przejdź do drogi C.
 
@@ -77,13 +77,15 @@ skopiuj `skille/<nazwa>/` do `~/.claude/skills/<nazwa>/` (stary folder najpierw 
 
 **Droga C, plan awaryjny.** Daj człowiekowi bezpośrednie linki do pobrania, jeden na skill:
 `https://github.com/TomaszKorzeniewski/second-brain-claude-kit/raw/main/paczki/<nazwa>.zip`
-i dokładne kroki: Settings, Capabilities, Skills, Upload skill, wskaż pobrany plik. Jeśli
+i dokładne kroki: Settings, Capabilities, Skills, Upload skill, wskaż pobrany plik (zwykle leży w folderze Pobrane; jeśli menu nazywa się inaczej, poproś o zrzut ekranu i prowadź według niego). Jeśli
 aplikacja nie przyjmie pliku, bo skill o tej nazwie już jest: najpierw usuń stary w tym samym
 miejscu, potem wgraj nowy. Jeden skill na raz, potwierdzasz każdy.
 
 **Tryb AKTUALIZACJA, dodatkowo:** pobierz `CHANGELOG.md`. Dla wpisów nowszych niż `wersja_kitu`
 pokaż najwyżej 5 jednym zdaniem każdy (co zyskuje człowiek). Pola `migracja` wykonaj w
 `.kit/konfiguracja.json` za jedną zgodą na całość, potem ustaw `wersja_kitu` na wersję z repo.
+
+**Gdzie jest „katalog tego skilla”.** Skille opisują skrypty jako `<katalog tego skilla>/kod/...`. Claude Code: `~/.claude/skills/<nazwa>`. Aplikacja albo Cowork: znajdź go poleceniem `find / -type d -path "*skills/<nazwa>/kod" 2>/dev/null | head -3` (w sandboxie Cowork szukaj od `/sessions` i `/mnt`). Nie znalazłeś w jednej próbie: zostań przy trybie podstawowym i powiedz to jednym zdaniem.
 
 ## Krok 3. Rozmowa startowa (tylko tryb NOWY)
 

@@ -4,6 +4,15 @@ Każda zmiana ma własny wpis, żeby dało się ją wybrać albo pominąć osobn
 `kit-aktualizacja` czyta ten plik). Pola `id`, `dotyczy`, `zysk`, `decyzja`, `migracja` są
 czytane przez skrypt, więc trzymaj ich format. Najnowsza wersja na górze.
 
+## 2.3.1 (2026-11-08)
+
+### Dokładniejszy przegląd nieaktualnych notatek
+- id: 2.3.1-lint-data-w-notatce
+- dotyczy: vault-lint
+- zysk: wiek notatki liczy się z daty zapisanej w niej samej, a nie z daty pliku, którą chmura potrafi nadpisać całemu vaultowi naraz; mniej fałszywych „nieaktualnych”, mapy i indeksy nie są już zgłaszane jako sieroty, kod w apostrofach nie daje martwych linków, doszły flagi `--today` i `--stale-days`
+- decyzja: nie
+- migracja: nie
+
 ## 2.3.0 (2026-10-16)
 
 ### Instalacja i aktualizacja z jednego linku

@@ -144,8 +144,9 @@ kolejne sesje. Nie rób tego.
    nie ruszasz, nie przepisuj tylko po to, żeby dodać datę.
 3. Kryterium, co trafia do HOT: wątki, do których wróci się w ciągu kilku dni. Reszta żyje
    w dzienniku i notatkach docelowych.
-4. Wątek zamknięty przenieś do `hot.log_zamknietych` (utwórz przy pierwszej potrzebie).
-5. Po zapisie sprawdź rozmiar (`wc -c`). Powyżej `hot.budzet_znakow` (domyślnie 4500) **nie
+4. Format pliku przy pierwszym tworzeniu (na prośbę człowieka, `vault-hot` sam go nie zakłada): nagłówek `# HOT`, potem każdy wątek jako osobny akapit, **oddzielony pustą linią**, jedno zdanie stanu, link do notatki i `(stan na RRRR-MM-DD)`. `hot-slim` liczy wątki po pustych liniach.
+5. Wątek zamknięty przenieś do `hot.log_zamknietych` (utwórz przy pierwszej potrzebie).
+6. Po zapisie sprawdź rozmiar (`wc -c`). Powyżej `hot.budzet_znakow` (domyślnie 4500) **nie
    przycinaj sam**: pokaż, które wątki są najdłuższe, i zapytaj od razu, co przenieść do logu.
    Skill `hot-slim` robi ten pomiar dokładnie.
 
@@ -211,7 +212,7 @@ Uruchom w tle:
 
 Kod 0: indeks aktualny, koniec. Kod 1: odpal to samo z `--buduj` zamiast `--sprawdz`, w tle,
 bez czekania. Nie blokuj zamknięcia sesji na tym kroku. Katalog skilla vault-embed: w Claude
-Code zwykle `~/.claude/skills/vault-embed`, w aplikacji ścieżka z listy skilli. Inny katalog danych w
+Code zwykle `~/.claude/skills/vault-embed`, w aplikacji znajdź katalog poleceniem z `START.md` („Gdzie jest katalog tego skilla”). Inny katalog danych w
 `wyszukiwanie.katalog_danych`: podmień początek ścieżki do Pythona. Brak `vault-embed`: pomiń 4b.
 
 ## Na koniec

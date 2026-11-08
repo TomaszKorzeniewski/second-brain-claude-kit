@@ -50,7 +50,7 @@ Sprawdź i powiedz mi wynik:
   hot-slim, vault-lint, kit-aktualizacja, przetworz-zrodlo). Jeśli nie, powiedz wprost: coś jest nie tak z paczką.
 - w jakim folderze pracujesz. To mój ogólny folder roboczy, NIE korzeń vaultu. Vault ma być
   osobnym PODFOLDEREM (np. `obsidian/`), żeby notatki nie mieszały się z kodem i dokumentami.
-  Zapytaj, czy tworzymy go tutaj, czy wskazuję istniejący vault.
+  Zapytaj, czy tworzymy go tutaj, czy wskazuję istniejący vault. Jeśli folder roboczy, który widzisz, SAM jest vaultem (ma `.obsidian/`, notatki `.md`), to też dobra opcja: wtedy vault = folder roboczy, bez podfolderu, i tak zapisz `Vault:` w konfiguracji.
 - czy mam JEDEN vault, czy kilka (np. prywatny w iCloud, firmowy w OneDrive, projekt w Dropboxie).
   Kilka: każdy dostaje własną konfigurację i przechodzimy go osobno; zacznij od tego, którego
   będę używał najczęściej. Zapytaj o każdy: do czego służy (`vault.opis`) i czego nie wolno

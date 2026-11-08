@@ -7,7 +7,11 @@ Cztery klasy znalezisk:
   1. Martwe linki   : wikilink wskazuje na notatkę .md, która nie istnieje.
   2. Sieroty        : notatka .md, do której nie prowadzi żaden wikilink z reszty vaulta
                        (poza naturalnymi wyjątkami: Dziennik/, _inbox/, Archiwum/).
-  3. Nieaktualne    : notatka .md niemodyfikowana (mtime) od ponad 90 dni.
+  3. Nieaktualne    : najnowsza data zapisana W NOTATCE (frontmatter data:/aktualizacja:,
+                      linia **Data:**, nagłówek z datą RRRR-MM-DD) starsza niż 90 dni.
+                      mtime tylko awaryjnie, gdy notatka nie ma żadnej daty: synchronizacja
+                      chmury potrafi nadpisać mtime całego vaultu. Dziennik, inbox, archiwum
+                      i notatki wejściowe (mapy, indeksy) są pomijane.
   4. Szkice         : notatka zawiera marker TODO/SZKIC/"do uzupełnienia" na starcie treści
                        lub w tytule.
   6. Pojęcia bez strony: martwy link powtarzający się w co najmniej 2 notatkach, czyli temat,
@@ -36,6 +40,7 @@ Użycie:
     python3 vault_lint.py --vault "/ścieżka/do/vaultu" --max 20
     python3 vault_lint.py --vault "/ścieżka/do/vaultu" --fix-safe
     python3 vault_lint.py --vault "/ścieżka/do/vaultu" --fix-safe --apply
+    python3 vault_lint.py --vault "/ścieżka/do/vaultu" --today 2026-10-10 --stale-days 60
 
 Dopasowanie do osoby w <vault>/.kit/konfiguracja.json, klucz `lint`:
   `dni_nieaktualne` (domyślnie 90), `foldery_bez_sierot` (dopisywane do domyślnych),
@@ -55,6 +60,12 @@ import unicodedata
 
 BACKUP_DIR_NAME = ".vault-lint-backup"
 STALE_DAYS = 90
+INLINE_CODE_RE = re.compile(r"`[^`\n]*`")
+DATE_RE = re.compile(r"(20\d\d-\d\d-\d\d)")
+# Linie, w których data oznacza "stan na dzień", a nie przypadkową wzmiankę w treści.
+DECLARED_DATE_LINE_RE = re.compile(
+    r"^(?:data|aktualizacja|updated|zaktualizowano)\s*:|^\*\*data:\*\*|^#{1,6}\s.*20\d\d-\d\d-\d\d",
+    re.IGNORECASE)
 WIKILINK_RE = re.compile(r"\[\[([^\]|#]+)(#[^\]|]*)?(\|[^\]]*)?\]\]")
 DRAFT_MARKERS = ("todo", "do uzupełnienia", "szkic", "[szkic]")
 EXEMPT_ORPHAN_DIRS = ("dziennik", "_inbox", "archiwum")
@@ -71,7 +82,10 @@ PLACEHOLDER_TARGETS = {
 # i jako 4500 w skillu `hot-slim` oraz w pamięci sesji, realna sprzeczność, niewykrywalna
 # starymi czterema klasami, bo obie wartości są "poprawnym" tekstem, tylko się nie zgadzają.
 FACT_PATTERNS = [
-    ("budżet HOT.md (znaki)", re.compile(r"bud[żz]et\D{0,20}?(\d[\d\s]{2,6})\s*znak", re.IGNORECASE)),
+    # Łapie "budżet 4500 znaków", "budżetu (domyślnie 4500 znaków)", "budżet całości 4 500 znaków",
+    # ale NIE pomiary typu "przekroczenie budżetu o 906 znaków" (fałszywe sprzeczności).
+    ("budżet HOT.md (znaki)", re.compile(
+        r"bud[żz]et(?:u)?\b(?!\s+o\s)[^\d<>\n]{0,25}?(\d[\d\s]{2,5})\s*znak", re.IGNORECASE)),
 ]
 
 
@@ -140,12 +154,13 @@ def extract_links(content: str):
             continue
         if in_fence:
             continue
+        # Wszystko w `...` to kod albo przykład, nie link. Maskujemy spacjami, żeby kolumny
+        # się nie przesuwały.
+        line = INLINE_CODE_RE.sub(lambda mm: " " * len(mm.group(0)), line)
         for m in WIKILINK_RE.finditer(line):
-            start, end = m.span()
-            if start > 0 and end < len(line) and line[start - 1] == "`" and line[end] == "`":
-                continue  # `[[...]]` inline code, przykład, nie prawdziwy link
             target, heading, alias = m.group(1), m.group(2) or "", m.group(3) or ""
-            target = target.strip()
+            # [[cel\|alias]] w tabeli: backslash ucieka przed pipe, nie należy do celu
+            target = target.strip().rstrip("\\").strip()
             if norm_name(target) in PLACEHOLDER_TARGETS:
                 continue
             links.append((target, heading, alias, i))
@@ -186,8 +201,30 @@ def is_non_md_target(target: str) -> bool:
 
 
 def is_exempt_orphan(relpath: str) -> bool:
-    parts = [p.lower() for p in relpath.split(os.sep)]
-    return any(p in EXEMPT_ORPHAN_DIRS for p in parts[:-1])
+    parts = [nfc(p).lower() for p in relpath.split(os.sep)]
+    if any(p in EXEMPT_ORPHAN_DIRS for p in parts[:-1]):
+        return True
+    # Notatki wejściowe: na nie z definicji nikt nie linkuje, bo to one linkują do reszty.
+    b = parts[-1]
+    return (b.startswith("00 ") or b.startswith("0.0 ") or "(indeks)" in b or "mapa" in b
+            or b in ("hot.md", "claude.md", "readme.md", "index.md", "przestrzen.md"))
+
+
+def declared_date(content: str):
+    """Najnowsza data "stanu na dzień" zapisana w notatce, albo None."""
+    best = None
+    for line in content.split("\n"):
+        ls = line.strip()
+        if not DECLARED_DATE_LINE_RE.match(ls):
+            continue
+        for d in DATE_RE.findall(ls):
+            try:
+                dd = datetime.date.fromisoformat(d)
+            except ValueError:
+                continue
+            if best is None or dd > best:
+                best = dd
+    return best
 
 
 def find_contradictions(file_contents: dict):
@@ -198,6 +235,9 @@ def find_contradictions(file_contents: dict):
     for label, pattern in FACT_PATTERNS:
         hits = []
         for relpath, content in file_contents.items():
+            czesci = [nfc(c).lower() for c in relpath.split(os.sep)]
+            if any(c in EXEMPT_ORPHAN_DIRS for c in czesci[:-1]) or "log" in czesci[-1]:
+                continue  # dziennik, archiwum, logi cytują stan z przeszłości, to nie sprzeczność
             for m in pattern.finditer(content):
                 value = re.sub(r"\s+", "", m.group(1))
                 start = max(0, m.start() - 20)
@@ -219,7 +259,8 @@ def find_draft_marker(content: str, title: str):
     return None
 
 
-def do_report(vault: str, max_examples: int, fix_safe: bool, apply_fix: bool):
+def do_report(vault: str, max_examples: int, fix_safe: bool, apply_fix: bool,
+              today: datetime.date = None, stale_days: int = None):
     md_files = iter_md_files(vault)
     if not md_files:
         print(f"BŁĄD: brak plików .md w vaulcie {vault}")
@@ -228,7 +269,8 @@ def do_report(vault: str, max_examples: int, fix_safe: bool, apply_fix: bool):
     name_index = build_name_index(md_files)  # klucz -> [relpath,...]
     all_stems = set(name_index.keys())
 
-    now = datetime.datetime.now()
+    today = today or datetime.date.today()
+    stale_days = STALE_DAYS if stale_days is None else stale_days
     linked_targets = set()  # znormalizowane stemy, do których prowadzi jakiś link
 
     dead_links = []       # (src_relpath, linia, cel_surowy)
@@ -271,14 +313,23 @@ def do_report(vault: str, max_examples: int, fix_safe: bool, apply_fix: bool):
 
     # Nieaktualne
     stale = []
+    stale_from_mtime = 0
     for abspath, relpath in md_files:
-        try:
-            mtime = datetime.datetime.fromtimestamp(os.path.getmtime(abspath))
-        except OSError:
-            continue
-        age_days = (now - mtime).days
-        if age_days > STALE_DAYS:
-            stale.append((relpath, age_days))
+        if is_exempt_orphan(relpath):
+            continue  # dziennik, archiwum, indeksy: wiek to ich natura, nie dług
+        d = declared_date(file_contents.get(relpath) or "")
+        source = "data w notatce"
+        if d is None:
+            try:
+                d = datetime.date.fromtimestamp(os.path.getmtime(abspath))
+            except OSError:
+                continue
+            source = "mtime"
+        age_days = (today - d).days
+        if age_days > stale_days:
+            stale.append((relpath, age_days, source))
+            if source == "mtime":
+                stale_from_mtime += 1
 
     # Szkice
     drafts = []
@@ -321,9 +372,10 @@ def do_report(vault: str, max_examples: int, fix_safe: bool, apply_fix: bool):
         print(f"  ... i {len(orphans) - max_examples} więcej")
     print()
 
-    print(f"=== 3. Nieaktualne (>{STALE_DAYS} dni): {len(stale)} ===")
-    for relpath, age_days in sorted(stale, key=lambda x: -x[1])[:max_examples]:
-        print(f"  {relpath} ({age_days} dni)")
+    print(f"=== 3. Nieaktualne (>{stale_days} dni od daty w notatce, dzień odniesienia {today}): "
+          f"{len(stale)} (w tym z mtime, bo brak daty: {stale_from_mtime}) ===")
+    for relpath, age_days, source in sorted(stale, key=lambda x: -x[1])[:max_examples]:
+        print(f"  {relpath} ({age_days} dni, {source})")
     if len(stale) > max_examples:
         print(f"  ... i {len(stale) - max_examples} więcej")
     print()
@@ -440,6 +492,9 @@ def main():
     parser.add_argument("--max", type=int, default=40, help="Limit przykładów na kategorię w raporcie (domyślnie 40)")
     parser.add_argument("--fix-safe", action="store_true", help="Pokaż/napraw bezpieczne kandydaty do naprawy martwych linków")
     parser.add_argument("--apply", action="store_true", help="Razem z --fix-safe: rzeczywiście zapisz naprawy (z backupem)")
+    parser.add_argument("--today", default=None, help="Dzień odniesienia RRRR-MM-DD (domyślnie dziś)")
+    parser.add_argument("--stale-days", type=int, default=None,
+                        help="Próg nieaktualności w dniach (domyślnie z konfiguracji albo 90)")
     args = parser.parse_args()
 
     args.vault = kit_konfig.znajdz_vault(args.vault) or ""
@@ -452,7 +507,8 @@ def main():
         sys.exit(2)
 
     zastosuj_konfiguracje(args.vault)
-    code = do_report(args.vault, args.max, args.fix_safe, args.apply)
+    today = datetime.date.fromisoformat(args.today) if args.today else None
+    code = do_report(args.vault, args.max, args.fix_safe, args.apply, today, args.stale_days)
     sys.exit(code)
 
 
