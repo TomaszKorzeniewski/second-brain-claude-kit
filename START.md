@@ -60,14 +60,14 @@ Powiedz człowiekowi, który tryb wybrałeś i ile to potrwa (NOWY: 30 do 45 min
 
 **Które skille.** Podstawa, bez Pythona i bez terminala (skille i tak się wgrywa, to jest ten krok): `zapisz`, `vault-hot`, `vault-ask`,
 `przetworz-zrodlo`, `kit-aktualizacja`. W trybie AKTUALIZACJA: te, które człowiek już ma, plus
-`kit-aktualizacja`, jeśli go brak. Skille z wersji zaawansowanej (`vault-embed`, `vault-lint`,
+`kit-aktualizacja`, jeśli go brak. Skille z wersji zaawansowanej (`vault-lint`,
 `hot-slim`) tylko na wyraźną prośbę albo po rozmowie startowej, bo wymagają Pythona.
 
 Wybierz pierwszą działającą drogę:
 
 **Droga A, karta do kliknięcia (Cowork i aplikacja, jeśli masz takie narzędzie).** Pobierz
 `skille/<nazwa>/SKILL.md` z plików surowych i zaproponuj każdy skill do zapisania w całości,
-bez zmian (nazwa i opis z nagłówka pliku). Najwyżej 3 skille na jedną kartę. Karta przenosi sam `SKILL.md`, bez folderu `kod/`: skill działa wtedy w trybie podstawowym (bez skryptów), co dla `zapisz`, `vault-hot`, `vault-ask`, `przetworz-zrodlo` i `kit-aktualizacja` wystarcza. **Skille wersji zaawansowanej (`vault-embed`, `vault-lint`, `hot-slim`) oraz tryb zaawansowany `vault-ask` i `kit-aktualizacja` mają skrypty w `kod/`: instaluj je drogą B albo C (zip niesie cały folder), nigdy kartą.** Powiedz: „Kliknij
+bez zmian (nazwa i opis z nagłówka pliku). Najwyżej 3 skille na jedną kartę. Karta przenosi sam `SKILL.md`, bez folderu `kod/`: skill działa wtedy w trybie podstawowym (bez skryptów), co dla `zapisz`, `vault-hot`, `vault-ask`, `przetworz-zrodlo` i `kit-aktualizacja` wystarcza. **Skille wersji zaawansowanej (`vault-lint`, `hot-slim`) oraz tryb zaawansowany `vault-ask` i `kit-aktualizacja` mają skrypty w `kod/`: instaluj je drogą B albo C (zip niesie cały folder), nigdy kartą.** Powiedz: „Kliknij
 Zapisz przy każdym skillu na karcie.” Przy aktualizacji karta zastępuje starą wersję. Stary skill
 pochodzi z pluginu (karta go nie podmieni)? Powiedz to wprost i przejdź do drogi C.
 

@@ -4,15 +4,15 @@ nie do autora kitu. Odpowiadaj w moim języku (domyślnie polski).
 
 ═══════════════════ KONTEKST ═══════════════════
 
-Obok tego promptu leży repo kitu: `skille/` (osiem skilli), `paczki/` (gotowe zipy do
+Obok tego promptu leży repo kitu: `skille/` (siedem skilli), `paczki/` (gotowe zipy do
 instalacji), `konfiguracja/` (wzór pliku konfiguracji), `CHANGELOG.md`, `VERSION`.
 
 DWA POZIOMY. Mów o nich prosto, bez żargonu:
 - PODSTAWA, bez instalowania czegokolwiek: `zapisz`, `vault-hot`, `przetworz-zrodlo` i `vault-ask`
   w trybie podstawowym. To czyste instrukcje dla Claude, działają w każdej aplikacji. Większości
   osób to wystarczy.
-- WERSJA ZAAWANSOWANA, tylko gdy działa Python: szybsze wyszukiwanie (BM25 w `vault-ask`,
-  znaczeniowe w `vault-embed`), przegląd higieny (`vault-lint`), pomiar HOT.md (`hot-slim`),
+- WERSJA ZAAWANSOWANA, tylko gdy działa Python: szybsze wyszukiwanie (BM25 w `vault-ask`),
+  przegląd higieny (`vault-lint`), pomiar HOT.md (`hot-slim`),
   przegląd dopasowania (`kit-aktualizacja`, część B). Proponujesz, nigdy nie wymagasz.
 
 PO CO TO WSZYSTKO: vault ma rosnąć z każdą rozmową. Skill `zapisz` sam proponuje zapis jedną
@@ -46,7 +46,7 @@ ale go nie nadpisuj.
 ═══════════════════ ZANIM ZACZNIESZ: KTÓRY TRYB ═══════════════════
 
 Sprawdź i powiedz mi wynik:
-- czy widzisz `skille/` z ośmioma podfolderami (zapisz, vault-ask, vault-embed, vault-hot,
+- czy widzisz `skille/` z siedmioma podfolderami (zapisz, vault-ask, vault-hot,
   hot-slim, vault-lint, kit-aktualizacja, przetworz-zrodlo). Jeśli nie, powiedz wprost: coś jest nie tak z paczką.
 - w jakim folderze pracujesz. To mój ogólny folder roboczy, NIE korzeń vaultu. Vault ma być
   osobnym PODFOLDEREM (np. `obsidian/`), żeby notatki nie mieszały się z kodem i dokumentami.
@@ -127,7 +127,7 @@ Zapytaj:
   na automat albo własny skill później.
 - Twój vault urośnie do setek notatek, czy zostanie mały i skupiony? Wraca w bloku 6.
 - Szukasz notatek po dokładnych słowach („faktura Kowalski”) czy po temacie, nie pamiętając
-  słów („ta rozmowa z klientem, który się wściekł”)? Wraca w bloku 6 (vault-embed).
+  słów („ta rozmowa z klientem, który się wściekł”)? Wraca w bloku 6 (opisy notatek).
 
 Zapisz: `Moje systemy i dane.md`
 
@@ -186,11 +186,12 @@ Konfiguracja: `hot.uzywam`.
 **Decyzja 5, vault-ask (zawsze).** Bez Pythona szuka wbudowanym wyszukiwaniem w plikach i czyta
 tylko fragmenty. Z Pythonem dochodzi ranking BM25 (zero tokenów na samo szukanie).
 
-**Decyzja 6, vault-embed (wersja zaawansowana).** Domyślnie NIE na start: wymaga Pythona
-z pakietami i pobrania modelu (1,1 GB). Zaproponuj tylko, gdy `instalacja.python` = true i w bloku 3
-padło szukanie po temacie, nie po słowach.
-Przy `instalacja.sposob` = `aplikacja` ustaw `wyszukiwanie.katalog_danych` na folder w folderze
-roboczym poza vaultem (np. `.second-brain-kit`): `~/.cache` w piaskownicy Cowork znika.
+**Decyzja 6, opisy notatek (szukanie po temacie).** Gdy w bloku 3 padło szukanie po temacie,
+nie po słowach, zaproponuj pole `opis` jako obowiązkowe (dopisz je do `frontmatter.pola`): jedno
+zdanie, o czym jest notatka i po co. Na pomiarze z 633 notatkami szukanie po takich opisach
+trafiało częściej niż BM25 i niż wyszukiwanie wektorowe, bez instalowania czegokolwiek. Opis
+trafia też do spisu treści (decyzja 8). Starych notatek nie uzupełniaj hurtem: opis dochodzi,
+gdy notatka jest ruszana.
 
 **Decyzja 7, vault-lint (wersja zaawansowana).** Tylko przy `instalacja.python` = true, jako
 przegląd raz na tydzień albo dwa. Bez Pythona pomiń bez komentarza.

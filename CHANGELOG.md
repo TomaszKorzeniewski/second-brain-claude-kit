@@ -4,6 +4,29 @@ Każda zmiana ma własny wpis, żeby dało się ją wybrać albo pominąć osobn
 `kit-aktualizacja` czyta ten plik). Pola `id`, `dotyczy`, `zysk`, `decyzja`, `migracja` są
 czytane przez skrypt, więc trzymaj ich format. Najnowsza wersja na górze.
 
+## 2.4.0 (2026-11-22)
+
+### Wyszukiwanie wektorowe wycofane, zamiast niego opisy notatek
+- id: 2.4.0-bez-vault-embed
+- dotyczy: vault-embed, vault-ask, zapisz, kit-aktualizacja
+- zysk: skill `vault-embed` jest wycofany. Pomiar na vaulcie z 633 notatkami i 16 pytaniami: szukanie po jednozdaniowych opisach notatek trafiło w pierwszej trójce 14 razy, BM25 13, embedding 12; embedding nie wygrał w żadnym pytaniu, a kosztował ponad 1 GB, ok. 2 s na pytanie i przeliczanie indeksu przy każdym zapisie. Pytania „po temacie” obsługuje teraz pole `opis` we frontmatterze i spis treści, bez instalowania czegokolwiek
+- decyzja: nie
+- migracja: kto ma `vault-embed`: usuń skill i skreśl go z `skille` w konfiguracji; za osobną zgodą do kosza foldery `model` i `venv` z `wyszukiwanie.katalog_danych` (domyślnie `~/.cache/second-brain-kit`), ok. 1,3 GB; plik `indeks.sqlite` tamże też jest już niepotrzebny
+
+### Wycofana decyzja poprawiona wszędzie, w tej samej rozmowie
+- id: 2.4.0-wycofane-decyzje
+- dotyczy: zapisz
+- zysk: gdy rozmowa wycofuje wcześniejsze ustalenie (narzędzie porzucone, dostawca zmieniony, wariant odwołany), Claude dopisuje je do `Meta/Rejestr wycofanych decyzji.md`, szuka w vaulcie notatek, które mówią po staremu, i poprawia je od razu, zanim zapisze dziennik; następna rozmowa nie uwierzy starej wersji
+- decyzja: nie
+- migracja: nie
+
+### Mocniejsze zasady pracy we wzorze `CLAUDE.md`
+- id: 2.4.0-zasady-pracy
+- dotyczy: wszystkie
+- zysk: wzór w `PRZESTRZEN.md` dostał reguły sprawdzone w codziennej pracy: co Claude robi, gdy mówisz „nie”, co robi przy decyzjach ze stawką (punkty „Czego nie prosiłeś, a powinieneś”), „gotowe” jako warunki do sprawdzenia i kwarantanna z kolumną „jak odtworzyć”
+- decyzja: tak: czy dopisać nowe reguły do Twojego `CLAUDE.md` (Claude pokazuje różnicę, Ty wybierasz, które)
+- migracja: nie
+
 ## 2.3.1 (2026-11-08)
 
 ### Dokładniejszy przegląd nieaktualnych notatek

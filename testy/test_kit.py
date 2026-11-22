@@ -2,8 +2,6 @@
 """Test dymny kitu: buduje mały vault w katalogu tymczasowym i uruchamia każdy skrypt.
 
 Sprawdza zachowanie, nie to, czy kod się kompiluje. Każdy warunek to jedna linia OK/BŁĄD.
-Warstwa wektorowa (vault-embed) jest testowana tylko wtedy, gdy model jest pobrany
-i działają onnxruntime + tokenizers; inaczej test mówi wprost, że ją pominął.
 
 Użycie:  python3 testy/test_kit.py          (kod wyjścia 1, gdy którykolwiek warunek padł)
 """
@@ -116,8 +114,8 @@ def main():
         changelog = os.path.join(tmp, "CHANGELOG.md")
         with open(changelog, "w", encoding="utf-8") as f:
             f.write("## 2.1.0 (2026-10-01)\n### Nowość w zapisz\n- id: 2.1.0-a\n- dotyczy: zapisz\n"
-                    "- zysk: x\n- decyzja: nie\n- migracja: nie\n### Nowość w vault-embed\n- id: 2.1.0-b\n"
-                    "- dotyczy: vault-embed\n- zysk: y\n- decyzja: nie\n- migracja: nie\n"
+                    "- zysk: x\n- decyzja: nie\n- migracja: nie\n### Nowość w nowy-skill\n- id: 2.1.0-b\n"
+                    "- dotyczy: nowy-skill\n- zysk: y\n- decyzja: nie\n- migracja: nie\n"
                     "### Pominięta\n- id: 2.1.0-c\n- dotyczy: wszystkie\n- zysk: z\n- decyzja: nie\n- migracja: nie\n"
                     "## 2.0.0 (2026-09-25)\n### Stara\n- id: 2.0.0-a\n- dotyczy: wszystkie\n- zysk: s\n")
         konf_p = os.path.join(v2, ".kit", "konfiguracja.json")
@@ -134,7 +132,7 @@ def main():
         except (ValueError, KeyError):
             wynik, ids = {}, []
         sprawdz(ids == ["2.1.0-a"], "zmiany: tylko nowsze, dla zainstalowanych skilli, bez pominiętych", out)
-        sprawdz(wynik.get("zmiany", {}).get("nowe_skille_do_rozwazenia") == ["vault-embed"],
+        sprawdz(wynik.get("zmiany", {}).get("nowe_skille_do_rozwazenia") == ["nowy-skill"],
                 "zmiany: skill spoza instalacji trafia do „do rozważenia”", out)
         sygnaly = {s["id"] for s in wynik.get("dopasowanie", {}).get("sygnaly", [])}
         sprawdz("dopasowanie-mapa" in sygnaly and "Zakupy (5)" in out and "Prywatne" not in out,
@@ -205,27 +203,6 @@ def main():
         kod, out = uruchom("skille/vault-ask/kod/bm25_pl.py", "blat", env={"VAULT_DIR": vx}, cwd=tmp)
         sprawdz("Notatka OneDrive" in out, "VAULT_DIR wskazuje vault niezależnie od katalogu", out)
 
-        print("# vault-embed")
-        try:
-            import onnxruntime, tokenizers  # noqa: F401
-            ma_pakiety = True
-        except ImportError:
-            ma_pakiety = False
-        model = os.path.expanduser(os.environ.get("KIT_DANE", "~/.cache/second-brain-kit") + "/model/model_fp32.onnx")
-        if ma_pakiety and os.path.exists(model):
-            dane = os.path.join(tmp, "dane")
-            os.makedirs(os.path.join(dane, "model"))
-            for f in os.listdir(os.path.dirname(model)):
-                os.symlink(os.path.join(os.path.dirname(model), f), os.path.join(dane, "model", f))
-            kod, out = uruchom("skille/vault-embed/kod/hybryda.py", "--buduj", "--vault", v, env={"KIT_DANE": dane})
-            sprawdz(kod == 0, "vault-embed: budowa indeksu", out)
-            kod, out = uruchom("skille/vault-embed/kod/hybryda.py", "dlaczego zrezygnowaliśmy z drewna w kuchni",
-                               "--vault", v, env={"KIT_DANE": dane})
-            sprawdz(kod == 0 and "Remont kuchni" in out.split("## 2.")[0], "vault-embed: pytanie opisowe trafia", out)
-        else:
-            print("POMINIĘTE  vault-embed: brak onnxruntime/tokenizers albo modelu w %s" % model)
-            kod, out = uruchom("skille/vault-embed/kod/hybryda.py", "--help")
-            sprawdz("--folder" in out or "No module named" in out, "vault-embed: skrypt się uruchamia", out)
     finally:
         shutil.rmtree(tmp)
 

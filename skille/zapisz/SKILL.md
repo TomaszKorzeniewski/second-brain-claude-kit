@@ -11,8 +11,7 @@ pilnuje, żeby nie przepadła, i robi to sam, bez proszenia. Im więcej trafi do
 trzeba tłumaczyć Claude od nowa i tym mniej tokenów kosztuje każda kolejna rozmowa.
 
 **Bez skryptów.** Wszystko poniżej to zwykły odczyt i zapis plików Markdown. Nic nie trzeba
-instalować. Jedyny krok ze skryptem (krok 4, indeks wektorowy) dotyczy tylko osób z wersją
-zaawansowaną i bez niej jest pomijany.
+instalować.
 
 Dwa tryby: **mikrozapis** (jedna pozycja do jednej notatki, w trakcie rozmowy) i **pełny zapis**
 (kroki 1 do 4, na koniec sesji). Który krok działa i jak, mówi konfiguracja osoby, nie ten plik.
@@ -44,7 +43,8 @@ Wyłącznik: `zapis.proponuj` = false (domyślnie true). Wtedy zapisujesz tylko 
 Gdy w odpowiedzi pada wynik, którego user szukał, dopisz na końcu tej odpowiedzi **jedną linijkę**.
 Wynik to: decyzja z uzasadnieniem, zmierzona albo policzona liczba, działające rozwiązanie
 (komenda, ustawienie, adres, procedura), obalona hipoteza albo odrzucona ścieżka, nowa reguła
-współpracy, porównanie albo analiza, o którą user prosił.
+współpracy, porównanie albo analiza, o którą user prosił, wycofanie wcześniejszej decyzji
+(wtedy od razu zasada 7 z kroku 3, nie tylko dziennik).
 
 Format, zawsze ten sam, żeby dało się odpowiedzieć jednym słowem:
 
@@ -172,8 +172,22 @@ Zasady routingu:
    dopisz na końcu sekcję `## Do przejrzenia` z propozycją.
 6. Ustalenie, które sesja obaliła: zmień w starej notatce `status: obalone` i dopisz jedno zdanie,
    dlaczego. Nie kasuj: historia decyzji zostaje, wyszukiwarka po prostu jej nie zwraca.
+7. **Wycofana decyzja zamyka się w tej samej turze, przed dziennikiem.** Gdy sesja wycofuje
+   twierdzenie, które żyje w kilku miejscach (narzędzie porzucone, dostawca zmieniony, kwota albo
+   wariant odwołany), sam wpis w dzienniku nie wystarczy: inne notatki dalej mówią po staremu,
+   a następna sesja im uwierzy. Kolejność:
+   1. Dopisz wiersz do `Meta/Rejestr wycofanych decyzji.md` (utwórz z frontmatterem przy
+      pierwszej potrzebie): data, co wycofane, co jest teraz, skąd decyzja, 2 do 4 frazy do szukania.
+   2. Przeszukaj vault tymi frazami (`vault-ask` albo wyszukiwanie w plikach), razem z `CLAUDE.md`
+      i HOT.md.
+   3. Każde żywe trafienie popraw w miejscu: zdanie przepisane, pole `opis` też. W notatce
+      z datą, która ma zostać jak była (dziennik, protokół), dopisz pod tytułem jedną linię
+      `> **Sprostowanie RRRR-MM-DD:** ... ([[Rejestr wycofanych decyzji]])`.
+   4. Dopiero potem dziennik. Gotowe, gdy ponowne szukanie fraz nie daje żywych trafień.
+   Powód: decyzja zapisana tylko w dzienniku potrafi przez tygodnie przegrywać z kilkunastoma
+   notatkami, które mówią co innego.
 
-## Krok 4: spis treści i indeks
+## Krok 4: spis treści
 
 ### 4a. Spis treści (gdy `indeks.uzywam` = true), bez skryptu
 
@@ -201,19 +215,6 @@ zwykłą edycją, linia po linii, tylko dla notatek ruszonych w tej sesji:
    Mapa notatek: jedna linia na notatkę. Opis notatki zmieniasz polem `opis` w jej frontmatterze.
    ``` Starych nie dociągaj hurtem; przy setkach notatek to zrobi skrypt z wersji
    zaawansowanej (`vault-ask`, `kod/indeks.py --zapisz`), o ile user go ma.
-
-### 4b. Indeks wektorowy (tylko wersja zaawansowana, gdy w `skille` jest `vault-embed`)
-
-Uruchom w tle:
-
-```bash
-~/.cache/second-brain-kit/venv/bin/python "<katalog skilla vault-embed>/kod/hybryda.py" --sprawdz --vault "<vault>"
-```
-
-Kod 0: indeks aktualny, koniec. Kod 1: odpal to samo z `--buduj` zamiast `--sprawdz`, w tle,
-bez czekania. Nie blokuj zamknięcia sesji na tym kroku. Katalog skilla vault-embed: w Claude
-Code zwykle `~/.claude/skills/vault-embed`, w aplikacji znajdź katalog poleceniem z `START.md` („Gdzie jest katalog tego skilla”). Inny katalog danych w
-`wyszukiwanie.katalog_danych`: podmień początek ścieżki do Pythona. Brak `vault-embed`: pomiń 4b.
 
 ## Na koniec
 

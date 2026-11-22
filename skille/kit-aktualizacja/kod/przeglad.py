@@ -102,9 +102,14 @@ def dopasowanie(vault):
     n = len(pliki)
 
     # 1. Rozmiar vaultu kontra zestaw wyszukiwarek.
-    if n >= 300 and "vault-embed" not in skille:
-        sygnal("dopasowanie-vault-embed", "rozważ vault-embed (wyszukiwanie po znaczeniu)",
-               "%d notatek; od ok. 300 pytania opisowe coraz częściej nie trafiają samym BM25" % n)
+    # Od 2.4.0 zamiast wyszukiwania wektorowego: opis w jednym zdaniu we frontmatterze.
+    if n >= 300:
+        bez_opisu = sum(1 for p in pliki
+                        if not re.search(r"(?m)^opis:\s*\S", open(p, encoding="utf-8", errors="ignore").read(2000)))
+        if bez_opisu / n > 0.5:
+            sygnal("dopasowanie-opis", "dopisuj pole `opis` przy każdej ruszanej notatce",
+                   "%d notatek, %d bez opisu; od ok. 300 pytania po temacie trafiają lepiej po opisach "
+                   "niż po samej treści" % (n, bez_opisu))
     if n >= 50 and "vault-ask" not in skille:
         sygnal("dopasowanie-vault-ask", "zainstaluj vault-ask", "%d notatek, a szukanie czyta całe pliki" % n)
 

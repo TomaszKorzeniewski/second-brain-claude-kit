@@ -3,7 +3,7 @@
 
 Trzy kroki, w tej kolejności:
   1. Kopie wspólnego kodu. `wspolne/kit_konfig.py` trafia do `kod/` każdego skilla, który
-     ma kod, a `bm25_pl.py` z vault-ask do vault-embed. Źródło prawdy jest jedno, kopie
+     ma kod. Źródło prawdy jest jedno, kopie
      są po to, żeby każdy skill dało się zainstalować osobno.
   2. Bramka czystości. Skille mają być generyczne: zero ścieżek konkretnego komputera,
      zero danych osobowych. Wzorce ogólne są niżej; prywatne słowa (imię, nazwy własnych
@@ -28,8 +28,7 @@ SKILLE = os.path.join(KORZEN, "skille")
 PACZKI = os.path.join(KORZEN, "paczki")
 
 KOPIE = [
-    ("wspolne/kit_konfig.py", ["vault-ask", "vault-embed", "vault-lint", "hot-slim", "kit-aktualizacja"]),
-    ("skille/vault-ask/kod/bm25_pl.py", ["vault-embed"]),
+    ("wspolne/kit_konfig.py", ["vault-ask", "vault-lint", "hot-slim", "kit-aktualizacja"]),
 ]
 
 ZAKAZANE = [

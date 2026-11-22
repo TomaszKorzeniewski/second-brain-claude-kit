@@ -81,5 +81,8 @@ Gdy user drugi raz narzeka, że jakiś folder „zaśmieca wyniki”, zaproponuj
 ## Kiedy to nie wystarczy
 
 BM25 dopasowuje słowa, nie znaczenie. Pytanie opisowe bez wspólnych słów z notatką („o czym
-była ta rozmowa z klientem, który się wściekł”) to przypadek dla `vault-embed`, jeśli jest
-zainstalowany. Jeśli nie jest, a takie pytania wracają, zaproponuj go jednym zdaniem.
+była ta rozmowa z klientem, który się wściekł”): przeszukaj spis treści i pola `opis` we
+frontmatterze (grep po samych opisach), bo opis mówi, o czym notatka jest, innymi słowami niż
+jej treść. Wyszukiwania wektorowego kit nie ma od 2.4.0: na pomiarze trafiało rzadziej niż
+opisy i BM25. Jeśli takie pytania wracają, a notatki nie mają opisów, zaproponuj jednym zdaniem
+dopisywanie pola `opis` przy każdej ruszanej notatce.

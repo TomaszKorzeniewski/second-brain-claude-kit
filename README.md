@@ -48,7 +48,7 @@ Konfiguracja jedzie razem z vaultem, więc działa na każdym komputerze, na kt�
 | poziom | skille | czego wymaga |
 |---|---|---|
 | **podstawa** | `zapisz`, `vault-hot`, `przetworz-zrodlo`, `vault-ask` (tryb podstawowy) | nic, wgrywasz gotowe paczki z `paczki/` |
-| **zaawansowany** | `vault-ask` (ranking BM25), `vault-embed`, `vault-lint`, `hot-slim`, przegląd w `kit-aktualizacja` | działający `python3`; `vault-embed` dodatkowo pakiety i model 1,1 GB |
+| **zaawansowany** | `vault-ask` (ranking BM25), `vault-lint`, `hot-slim`, przegląd w `kit-aktualizacja` | działający `python3` |
 
 Zaczynasz od podstawy. Rozmowa startowa sama sprawdzi, czy masz Pythona, i zaproponuje wersję
 zaawansowaną tylko wtedy, gdy realnie coś Ci da. Bez niej kit działa w pełni.
@@ -59,7 +59,6 @@ zaawansowaną tylko wtedy, gdy realnie coś Ci da. Bez niej kit działa w pełni
 skille/
   zapisz/            zamknięcie sesji: dziennik, HOT.md, routing notatek do właściwych miejsc
   vault-ask/         wyszukiwanie po vaulcie (BM25, stemming polski, zero tokenów, zero API)
-  vault-embed/       opcjonalnie: wyszukiwanie po znaczeniu, model lokalny na CPU
   vault-hot/         szybki powrót do kontekstu na starcie sesji
   hot-slim/          kontrola budżetu HOT.md, żeby nie spuchł
   vault-lint/        przegląd higieny: martwe linki, sieroty, sprzeczności
@@ -74,9 +73,14 @@ narzedzia/zbuduj.py                   dla autorów: przebudowuje paczki po zmian
 testy/test_kit.py                     dla autorów: test dymny skryptów na przykładowym vaulcie
 ```
 
-Skrypty (tylko poziom zaawansowany) to czysty Python z biblioteką standardową. Wyjątek: `vault-embed` dokłada lokalny model
-(`onnxruntime` + `tokenizers`, model pobierany raz, ok. 1,1 GB, potem offline). Nic nie wysyła
-Twoich notatek do żadnego API poza samym Claude.
+Skrypty (tylko poziom zaawansowany) to czysty Python z biblioteką standardową, bez pakietów
+i modeli do pobrania. Nic nie wysyła Twoich notatek do żadnego API poza samym Claude.
+
+Wyszukiwania po znaczeniu (embedding, dawny `vault-embed`) w kicie nie ma od wersji 2.4.0.
+Pomiar na vaulcie z 633 notatkami i 16 pytaniami testowymi: szukanie po jednozdaniowych opisach
+notatek trafiło w pierwszej trójce 14 razy, BM25 13, embedding 12. Embedding
+nie wygrał w żadnym pytaniu, a kosztował ponad 1 GB, ok. 2 s na pytanie i przeliczanie indeksu.
+Dlatego na pytania „po temacie” kit stawia na pole `opis` we frontmatterze i spis treści.
 
 ## Jak zacząć
 
@@ -125,7 +129,7 @@ rozmowy i wpisuje wiedzę do trwałych, połączonych notatek, które rosną z k
 | notatki wiedzy pisane przez Claude | strony w folderach z Twojej mapy routingu |
 | zasady | konfiguracja kitu, mapa routingu, Twoje instrukcje |
 | wchłanianie wiedzy | `przetworz-zrodlo` (źródła) i `zapisz` (wnioski z rozmów) |
-| pytania, dobre odpowiedzi wracają do vaultu | `vault-ask`, `vault-embed`, propozycja zapisu syntezy |
+| pytania, dobre odpowiedzi wracają do vaultu | `vault-ask`, spis treści z opisami, propozycja zapisu syntezy |
 | porządki | `vault-lint`, w tym „pojęcia bez własnej strony” |
 | spis treści i log | spis treści prowadzony przy zapisie, dziennik z nagłówkami `## [data] rodzaj \| tytuł` |
 
@@ -145,7 +149,7 @@ Kit nie zakłada żadnej struktury. Rozmowa startowa najpierw patrzy, co już ma
   i formacie nazwy, zamiast tworzyć drugą,
 - **istniejące foldery i metadane**: mapa routingu startuje z Twoich folderów, a Twoje pola
   we frontmatterze zostają,
-- **doradztwo zamiast przymusu**: kit podpowiada, co ułatwi wyszukiwanie, embedding i oszczędzi
+- **doradztwo zamiast przymusu**: kit podpowiada, co ułatwi wyszukiwanie i oszczędzi
   tokeny (nagłówki w długich notatkach, spis treści, jedno miejsce na źródła), z zyskiem w jednym
   zdaniu. Powiesz „zostaw”, to zostaje i sugestia nie wraca.
 
@@ -161,7 +165,7 @@ i dostaje poprawki od producenta.
   pomijam na stałe, później. Pominięte nie wracają.
 - **Powiedz „czy mój setup pasuje”.** Ten sam skill liczy sygnały w vaulcie (liczba notatek,
   rytm dziennika, nieużywany HOT.md, notatki bez metadanych, foldery spoza mapy) i proponuje
-  zmiany z liczbą w uzasadnieniu, np. „412 notatek, rozważ vault-embed”.
+  zmiany z liczbą w uzasadnieniu, np. „412 notatek, a 180 bez opisu we frontmatterze”.
 - **Nic nie dzieje się samo.** Domyślnie kit milczy o aktualizacjach, dopóki nie zapytasz.
   Możesz włączyć jedną linijkę przypomnienia raz na miesiąc albo wyłączyć temat całkiem.
 
@@ -188,7 +192,7 @@ synchronizacją, to inny projekt.
 1. Kod wspólny edytuj w `wspolne/kit_konfig.py` i `skille/vault-ask/kod/bm25_pl.py`;
    `narzedzia/zbuduj.py` rozkłada kopie do pozostałych skilli i przebudowuje `paczki/`.
    Paczki są w repo: commituj je razem ze zmianą skilli, bo user ich nie zbuduje sam.
-2. `python3 testy/test_kit.py` musi przejść. Test vault-embed uruchamia się, gdy model jest pobrany.
+2. `python3 testy/test_kit.py` musi przejść.
 3. `python3 narzedzia/zbuduj.py --sprawdz` pilnuje, żeby w skillach nie było ścieżek konkretnego
    komputera ani danych osobowych. Własne prywatne słowa dopisz do
    `narzedzia/.zakazane-lokalne.txt` (poza gitem).

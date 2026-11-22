@@ -54,14 +54,14 @@ python3 "<katalog tego skilla>/kod/przeglad.py" --vault "<vault>" --dopasowanie
 ```
 
 Wynik ma dwie listy. `sygnaly`: czy ustawienia kitu pasują do tego, jak user pracuje.
-`sugestie_ukladu`: jak ułożyć vault pod wyszukiwanie, embedding, tokeny i porządek (nagłówki
+`sugestie_ukladu`: jak ułożyć vault pod wyszukiwanie, tokeny i porządek (nagłówki
 w długich notatkach, podział bardzo długich, spis treści, jedno miejsce na źródła, folder
 załączników). **Pomagamy, nie narzucamy:** user może mieć dobry powód, żeby zostało po staremu.
 Każdą sugestię podaj z zyskiem w jednym zdaniu i trzema odpowiedziami: zrób to ze mną,
 zostaw (zapisz w `pominiete`, nie wraca), później. Zmiany w notatkach usera tylko partiami
 i za zgodą na każdą partię; nigdy nie przenoś notatek hurtem.
 
-Każdy sygnał to propozycja z liczbą w uzasadnieniu (np. „412 notatek, brak vault-embed”).
+Każdy sygnał to propozycja z liczbą w uzasadnieniu (np. „412 notatek, 180 bez pola `opis`”).
 Pokaż je tak samo jak w części A: maksymalnie 5, wybór per sygnał. Sygnały to hipotezy:
 jeśli user mówi, że liczba myli (np. folder archiwalny zawyża licznik), przyjmij to i zaproponuj
 dopisanie wyjątku do konfiguracji zamiast dyskusji.
@@ -78,6 +78,10 @@ Kolejność na każdą zmianę:
      Skills, usuń starą wersję, Upload skill, wskaż zip. Tego nie zrobisz za usera.
    Jeden plik skilla niesie wszystkie zmiany tego skilla do najnowszej wersji. Powiedz, jeśli
    razem z wybraną zmianą wchodzą inne, wcześniej pominięte.
+   **Skill wycofany z kitu** (wpis mówi „wycofany”, a w `skille/` repo go już nie ma): nic nie
+   instalujesz. Za zgodą usuń go (`claude-code`: folder skilla do kosza; `aplikacja`: Settings,
+   Capabilities, Skills, usuń, robi to user) i skreśl z listy `skille` w konfiguracji. Dane
+   wymienione w polu `migracja` przenosisz do kosza tylko po osobnym „tak”.
 3. **Migracja** (pole `migracja` we wpisie): nowe klucze konfiguracji dopisz z wartością
    domyślną, a o te z pola `decyzja` zapytaj. Notatek usera nie ruszaj bez osobnej zgody.
 4. **Zapisz decyzje w konfiguracji:** id wdrożonych do `aktualizacje.wdrozone`, pominiętych do

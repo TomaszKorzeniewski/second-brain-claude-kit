@@ -1,6 +1,6 @@
 {
   "_opis": "Twoje dopasowanie kitu. Ten plik żyje w vaulcie jako .kit/konfiguracja.json i NIGDY nie jest nadpisywany przez aktualizację skilli. Tworzy go rozmowa startowa, zmienia skill kit-aktualizacja albo Ty ręcznie. Klucze zaczynające się od _ to komentarze.",
-  "wersja_kitu": "2.3.1",
+  "wersja_kitu": "2.4.0",
   "utworzono": "RRRR-MM-DD",
 
   "_onboarding": "Postęp rozmowy startowej. Dzięki temu przerwana rozmowa wraca do właściwego bloku, a skończona otwiera menu zamiast wywiadu od nowa.",
@@ -79,7 +79,7 @@
     "statusy": ["aktualne", "szkic", "archiwum", "obalone"]
   },
 
-  "_wyszukiwanie": "vault-ask i vault-embed. Waga < 1 obniża folder w wynikach, nie wyklucza go.",
+  "_wyszukiwanie": "vault-ask. Waga < 1 obniża folder w wynikach, nie wyklucza go.",
   "wyszukiwanie": {
     "wagi_folderow": {},
     "pomijaj_foldery": [],
