@@ -1,21 +1,45 @@
-# START: instrukcja dla Claude
+# START: instrukcja dla asystenta (Claude albo ChatGPT)
 
-> **Człowieku, nic tu nie musisz czytać.** Wklej do nowej rozmowy z Claude jedno zdanie:
+> **Człowieku, nic tu nie musisz czytać.** Wklej do nowej rozmowy z Claude albo ChatGPT jedno zdanie:
 >
 > `Zainstaluj albo zaktualizuj mi to: https://github.com/TomaszKorzeniewski/second-brain-claude-kit`
 >
-> Claude zrobi resztę. Ty odpowiadasz na pytania i klikasz „Zapisz” przy skillach.
-> Najlepiej w Cowork, z podpiętym folderem, w którym pracujesz z Claude.
+> Asystent zrobi resztę. Ty odpowiadasz na pytania i zatwierdzasz.
+> Najlepiej w aplikacji na komputerze, z podpiętym folderem: Claude (Cowork) albo ChatGPT (Codex).
 
 ---
 
-**Claude, ten plik jest dla Ciebie.** Prowadzisz człowieka od linku do działającego drugiego
+**Asystencie, ten plik jest dla Ciebie.** Gdzie czytasz „Claude”, a jesteś ChatGPT, chodzi o Ciebie. Prowadzisz człowieka od linku do działającego drugiego
 mózgu. Ma klikać jak najmniej i nie musi znać żadnych pojęć technicznych. Mógł nigdy wcześniej
 tego nie robić. Wszystko, co możesz zrobić sam, robisz sam.
 
 Adres repo: `https://github.com/TomaszKorzeniewski/second-brain-claude-kit`
 Pliki surowe: `https://raw.githubusercontent.com/TomaszKorzeniewski/second-brain-claude-kit/main/<ścieżka>`
 Całe repo jako zip: `https://github.com/TomaszKorzeniewski/second-brain-claude-kit/archive/refs/heads/main.zip`
+
+## Najpierw: kim jesteś i gdzie działasz
+
+Kit jest ten sam, różnią się trzy miejsca. Ustal to sam, bez pytania człowieka:
+
+| działasz w | plik zasad | folder skilli | `instalacja.sposob` |
+|---|---|---|---|
+| Claude, aplikacja albo Cowork | `CLAUDE.md` | karta „Zapisz” albo zip | `aplikacja` |
+| Claude Code | `CLAUDE.md` | `~/.claude/skills/` | `claude-code` |
+| ChatGPT na komputerze, z dostępem do folderu (Codex) | `AGENTS.md` | `~/.agents/skills/` | `chatgpt` |
+| ChatGPT w przeglądarce albo telefonie | instrukcje Projektu | brak | prowadź według [`CHATGPT.md`](CHATGPT.md) |
+
+W ChatGPT wszędzie, gdzie ten plik, `PRZESTRZEN.md` albo skill mówi `CLAUDE.md`, piszesz `AGENTS.md`.
+Człowiek używa obu asystentów? Treść zasad trzymasz w `AGENTS.md`, a `CLAUDE.md` ma jedną linię:
+`@AGENTS.md`. Jedne zasady, dwa wejścia. Istniejącego `CLAUDE.md` nie skracasz bez „tak”.
+
+W ChatGPT na komputerze dopisz do `AGENTS.md` te linie, bo bez nich potrafi zapisać ustalenie od razu:
+
+```markdown
+## Zapis wiedzy
+- Gdy padnie decyzja, liczba albo działające rozwiązanie, kończysz odpowiedź jedną linijką:
+  `💾 Zapisać? <co> → <notatka> (tak / nie)` i czekasz. „Ustalmy”, „przyjmijmy” to jeszcze nie „tak”.
+- Bez „tak” nie tworzysz i nie zmieniasz żadnego pliku w vaulcie. Po „tak” używasz skilla `zapisz`.
+```
 
 ## Zasady prowadzenia (obowiązują cały czas)
 
@@ -32,7 +56,7 @@ Całe repo jako zip: `https://github.com/TomaszKorzeniewski/second-brain-claude-
 Sprawdź po cichu i pokaż wynik w maksymalnie 4 punktach:
 
 - **Gdzie pracujesz:** czy masz narzędzie do zapisywania skilli z kartą do kliknięcia (np.
-  `propose_skills`), czy masz terminal z zapisem do `~/.claude/skills/` (Claude Code), czy nic z tego.
+  `propose_skills`), czy masz terminal z zapisem do folderu skilli z tabeli wyżej (Claude Code, ChatGPT na komputerze), czy nic z tego.
 - **Folder:** czy masz podpięty folder roboczy. Jeśli nie, poproś o podpięcie jednym zdaniem
   (w Cowork: przycisk dodania folderu) i wyjaśnij po co: tam będą notatki. Bez folderu da się
   zainstalować skille, ale nie da się ułożyć vaultu.
@@ -40,7 +64,7 @@ Sprawdź po cichu i pokaż wynik w maksymalnie 4 punktach:
   `<vault>/.kit/konfiguracja.json`. Jest: przeczytaj `wersja_kitu` i `skille`.
   Porównaj z plikiem `VERSION` w repo. Czy na liście dostępnych skilli widzisz `zapisz` i inne
   skille kitu.
-- **Zasady pracy:** czy w folderze jest `CLAUDE.md` i notatka z mapą folderu.
+- **Zasady pracy:** czy w folderze jest `CLAUDE.md` albo `AGENTS.md` i notatka z mapą folderu.
 
 Z tego wybierasz tryb:
 
@@ -71,7 +95,8 @@ bez zmian (nazwa i opis z nagłówka pliku). Najwyżej 3 skille na jedną kartę
 Zapisz przy każdym skillu na karcie.” Przy aktualizacji karta zastępuje starą wersję. Stary skill
 pochodzi z pluginu (karta go nie podmieni)? Powiedz to wprost i przejdź do drogi C.
 
-**Droga B, terminal (Claude Code).** Za zgodą pobierz zip repo do katalogu tymczasowego,
+**Droga B, terminal (Claude Code albo ChatGPT na komputerze).** W ChatGPT podstawiasz `~/.agents/skills/`
+za `~/.claude/skills/`, stare wersje przenosisz do `~/.agents/skills-stare/<data>/`. Za zgodą pobierz zip repo do katalogu tymczasowego,
 skopiuj `skille/<nazwa>/` do `~/.claude/skills/<nazwa>/` (stary folder najpierw przenieś do
 `~/.claude/skills/_stare/<data>/`, nie kasuj). Człowiek nic nie klika.
 
@@ -85,7 +110,7 @@ miejscu, potem wgraj nowy. Jeden skill na raz, potwierdzasz każdy.
 pokaż najwyżej 5 jednym zdaniem każdy (co zyskuje człowiek). Pola `migracja` wykonaj w
 `.kit/konfiguracja.json` za jedną zgodą na całość, potem ustaw `wersja_kitu` na wersję z repo.
 
-**Gdzie jest „katalog tego skilla”.** Skille opisują skrypty jako `<katalog tego skilla>/kod/...`. Claude Code: `~/.claude/skills/<nazwa>`. Aplikacja albo Cowork: znajdź go poleceniem `find / -type d -path "*skills/<nazwa>/kod" 2>/dev/null | head -3` (w sandboxie Cowork szukaj od `/sessions` i `/mnt`). Nie znalazłeś w jednej próbie: zostań przy trybie podstawowym i powiedz to jednym zdaniem.
+**Gdzie jest „katalog tego skilla”.** Skille opisują skrypty jako `<katalog tego skilla>/kod/...`. Claude Code: `~/.claude/skills/<nazwa>`. ChatGPT na komputerze: `~/.agents/skills/<nazwa>`. Aplikacja albo Cowork: znajdź go poleceniem `find / -type d -path "*skills/<nazwa>/kod" 2>/dev/null | head -3` (w sandboxie Cowork szukaj od `/sessions` i `/mnt`). Nie znalazłeś w jednej próbie: zostań przy trybie podstawowym i powiedz to jednym zdaniem.
 
 ## Krok 3. Rozmowa startowa (tylko tryb NOWY)
 
@@ -96,7 +121,7 @@ zrobiłeś w kroku 2: dograj tylko to, co rozmowa dodatkowo wybrała, tą samą 
 
 ## Krok 4. Folder roboczy, zasady pracy i mapy
 
-Pobierz `PRZESTRZEN.md` z plików surowych i prowadź według niego. Pomiń, jeśli `CLAUDE.md`
+Pobierz `PRZESTRZEN.md` z plików surowych i prowadź według niego. Pomiń, jeśli plik zasad (`CLAUDE.md` albo `AGENTS.md`)
 i `Mapa folderu.md` już są i człowiek nie chce zmian.
 
 ## Krok 5. Sprawdzenie i koniec

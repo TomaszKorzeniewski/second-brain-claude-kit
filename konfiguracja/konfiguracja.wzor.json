@@ -21,7 +21,7 @@
     "jezyk": "pl"
   },
 
-  "_instalacja": "Jak instalujesz skille. sposob: aplikacja (Claude Desktop/Cowork, wgrywasz zip w Settings) albo claude-code (folder ~/.claude/skills). python: czy działa python3; false = sama podstawa kitu, bez skryptów, i to jest w pełni działający kit.",
+  "_instalacja": "Jak instalujesz skille. sposob: aplikacja (Claude Desktop/Cowork, wgrywasz zip w Settings) albo claude-code (folder ~/.claude/skills), albo chatgpt (aplikacja ChatGPT na komputerze, folder ~/.agents/skills). python: czy działa python3; false = sama podstawa kitu, bez skryptów, i to jest w pełni działający kit.",
   "instalacja": {
     "sposob": "aplikacja",
     "python": false,

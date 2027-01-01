@@ -1,10 +1,10 @@
 # Second Brain Claude Kit
 
-> **Claude, jeśli dostałeś ten link:** przeczytaj [`START.md`](START.md) (surowy plik: https://raw.githubusercontent.com/TomaszKorzeniewski/second-brain-claude-kit/main/START.md) i poprowadź człowieka według niego.
+> **Claude albo ChatGPT, jeśli dostałeś ten link:** przeczytaj [`START.md`](START.md) (surowy plik: https://raw.githubusercontent.com/TomaszKorzeniewski/second-brain-claude-kit/main/START.md) i poprowadź człowieka według niego.
 
 *(znane też jako **VALTOS**, jeśli wolisz krótszą nazwę)*
 
-Moja propozycja drugiego mózgu w Obsidianie, zbudowana z myślą o Claude.
+Moja propozycja drugiego mózgu w Obsidianie, dla Claude i ChatGPT.
 
 Osiem umiejętności (skilli) do Claude i jedna rozmowa startowa, które razem zamieniają
 Obsidiana w drugi mózg prowadzony przez Claude: dziennik, który pisze się sam, kontekst,
@@ -28,7 +28,15 @@ Dla każdego, kto pracuje z Claude i chce mieć obok prywatną bazę notatek w O
 polegać na pamięci aplikacji albo historii czatu. Praca, projekt osobisty, nauka, uporządkowanie
 życia: rozmowa startowa pyta o to na wstępie i dopasowuje resztę.
 
-Działa w aplikacji Claude (Desktop, Cowork) i w Claude Code.
+| gdzie pracujesz | co dostajesz |
+|---|---|
+| Claude: aplikacja, Cowork, Claude Code | cały kit, notatki zapisuje Claude |
+| ChatGPT: aplikacja na komputerze z podpiętym folderem (Codex) | cały kit, notatki zapisuje ChatGPT |
+| ChatGPT: przeglądarka albo telefon | wersja lekka w Projekcie, pliki podmieniasz Ty: [`CHATGPT.md`](CHATGPT.md) |
+
+Nazwa repo została po starszej wersji, tylko dla Claude. Skille, notatki i ustawienia są wspólne,
+więc możesz używać obu asystentów na tym samym vaulcie. Gdzie niżej jest „Claude”, w ChatGPT
+robi to ChatGPT.
 
 ## Jak to jest zbudowane
 
@@ -66,6 +74,7 @@ skille/
   przetworz-zrodlo/  źródło (artykuł, PDF, transkrypcja) do stron wiedzy, wiedza się kumuluje
 
 paczki/                               gotowe zipy do wgrania w aplikacji, nic nie budujesz
+CHATGPT.md                            wersja lekka: Projekt w ChatGPT, bez instalowania
 konfiguracja/konfiguracja.wzor.json   wzór ustawień z opisem każdego pola
 onboarding-prompt.txt                 rozmowa startowa (i menu przy powrocie)
 CHANGELOG.md                          co się zmieniło, wpis po wpisie, do wyboru
@@ -84,8 +93,8 @@ Dlatego na pytania „po temacie” kit stawia na pole `opis` we frontmatterze i
 
 ## Jak zacząć
 
-**Jedno zdanie.** Otwórz nową rozmowę z Claude (najlepiej Cowork z podpiętym folderem, w którym
-pracujesz) i wklej:
+**Jedno zdanie.** Otwórz nową rozmowę w aplikacji na komputerze, z podpiętym folderem, w którym
+pracujesz (Claude: Cowork, ChatGPT: Codex), i wklej:
 
 ```
 Zainstaluj albo zaktualizuj mi to: https://github.com/TomaszKorzeniewski/second-brain-claude-kit
@@ -108,7 +117,7 @@ Instrukcja dla Claude: [`START.md`](START.md).
    które realnie Ci się przydadzą.
 3. **Zainstaluj wybrane skille.** Rozmowa poda dokładne kroki: w aplikacji wgrywasz gotowy zip
    z `paczki/` w Settings, Capabilities, Skills; w Claude Code kopiuje się folder do
-   `~/.claude/skills/`.
+   `~/.claude/skills/`, w ChatGPT na komputerze do `~/.agents/skills/`.
 4. Rozmowa zbuduje też tekst do `Instructions for Claude` (albo `CLAUDE.md`), z linią
    `Vault: <ścieżka>`, z której korzystają skille.
 
