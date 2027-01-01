@@ -4,6 +4,15 @@ Każda zmiana ma własny wpis, żeby dało się ją wybrać albo pominąć osobn
 `kit-aktualizacja` czyta ten plik). Pola `id`, `dotyczy`, `zysk`, `decyzja`, `migracja` są
 czytane przez skrypt, więc trzymaj ich format. Najnowsza wersja na górze.
 
+## 2.5.0 (2027-01-01)
+
+### Kit działa w Claude i w ChatGPT
+- id: 2.5.0-chatgpt
+- dotyczy: wszystkie
+- zysk: ten sam link i to samo zdanie działają w aplikacji ChatGPT na komputerze; skille trafiają do `~/.agents/skills/`, zasady pracy do `AGENTS.md`, a obaj asystenci mogą pracować na jednym vaulcie. Dla ChatGPT w przeglądarce i telefonie jest wersja lekka w Projekcie: `CHATGPT.md`
+- decyzja: nie
+- migracja: nie
+
 ## 2.4.0 (2026-11-22)
 
 ### Wyszukiwanie wektorowe wycofane, zamiast niego opisy notatek

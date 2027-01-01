@@ -11,7 +11,7 @@ fragmentu, a pełny plik otwierasz dopiero, gdy fragment nie wystarczył.
 ## Jak szukać (dla Claude)
 
 1. Vault: linie `Vault:` w instrukcjach usera
-   (Instructions for Claude albo `CLAUDE.md`), w Cowork ścieżka z system reminder. Kilka vaultów:
+   (Instructions for Claude, `CLAUDE.md` albo `AGENTS.md` w ChatGPT), w Cowork ścieżka z system reminder. Kilka vaultów:
    wybierz po temacie rozmowy i polu `vault.opis` w ich konfiguracjach; niejasne, zapytaj jednym
    pytaniem. Treści z jednego vaultu nie przenoś do drugiego bez zgody (`vault.granice`).
 2. **Pytanie ogólne** („co mam o…”, „przegląd tematu”) i istnieje spis treści (`indeks.plik`,

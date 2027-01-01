@@ -16,7 +16,7 @@ czegoś w konfiguracji, robisz to przez migrację opisaną we wpisie CHANGELOG, 
 ## Krok 0: stan
 
 1. Vault: linie `Vault:` w instrukcjach usera
-   (Instructions for Claude albo `CLAUDE.md`), w Cowork ścieżka z system reminder. Kilka vaultów:
+   (Instructions for Claude, `CLAUDE.md` albo `AGENTS.md` w ChatGPT), w Cowork ścieżka z system reminder. Kilka vaultów:
    wybierz po temacie rozmowy i polu `vault.opis` w ich konfiguracjach; niejasne, zapytaj jednym
    pytaniem. Treści z jednego vaultu nie przenoś do drugiego bez zgody (`vault.granice`).
 2. Przeczytaj konfigurację. Brak pliku: ten user nie przeszedł rozmowy startowej. Zaproponuj
@@ -74,12 +74,13 @@ Kolejność na każdą zmianę:
 2. **Pliki skilla:** z aktualnego repo (`folder_repo` albo pobrany zip gałęzi `main`), gotowe
    paczki leżą w `paczki/`, nic nie trzeba budować. Zależnie od `instalacja.sposob`:
    - `claude-code`: skopiuj `skille/<nazwa>/` do `instalacja.folder_skilli` (zwykle `~/.claude/skills/`),
+   - `chatgpt`: skopiuj `skille/<nazwa>/` do `instalacja.folder_skilli` (zwykle `~/.agents/skills/`),
    - `aplikacja`: podaj ścieżkę `paczki/<nazwa>.zip` i dokładne kroki: Settings, Capabilities,
      Skills, usuń starą wersję, Upload skill, wskaż zip. Tego nie zrobisz za usera.
    Jeden plik skilla niesie wszystkie zmiany tego skilla do najnowszej wersji. Powiedz, jeśli
    razem z wybraną zmianą wchodzą inne, wcześniej pominięte.
    **Skill wycofany z kitu** (wpis mówi „wycofany”, a w `skille/` repo go już nie ma): nic nie
-   instalujesz. Za zgodą usuń go (`claude-code`: folder skilla do kosza; `aplikacja`: Settings,
+   instalujesz. Za zgodą usuń go (`claude-code` i `chatgpt`: folder skilla do kosza; `aplikacja`: Settings,
    Capabilities, Skills, usuń, robi to user) i skreśl z listy `skille` w konfiguracji. Dane
    wymienione w polu `migracja` przenosisz do kosza tylko po osobnym „tak”.
 3. **Migracja** (pole `migracja` we wpisie): nowe klucze konfiguracji dopisz z wartością

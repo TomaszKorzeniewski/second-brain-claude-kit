@@ -61,7 +61,7 @@ def pliki_do_sprawdzenia():
             for f in files:
                 if f.endswith((".md", ".py", ".json", ".txt")):
                     yield os.path.join(root, f)
-    for f in ("README.md", "CHANGELOG.md", "onboarding-prompt.txt", "START.md", "PRZESTRZEN.md"):
+    for f in ("README.md", "CHANGELOG.md", "onboarding-prompt.txt", "START.md", "PRZESTRZEN.md", "CHATGPT.md"):
         p = os.path.join(KORZEN, f)
         if os.path.exists(p):
             yield p

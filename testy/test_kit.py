@@ -206,6 +206,16 @@ def main():
     finally:
         shutil.rmtree(tmp)
 
+    print("\n# Claude i ChatGPT")
+    czytaj = lambda f: open(os.path.join(KORZEN, f), encoding="utf-8").read()
+    for s in sorted(os.listdir(os.path.join(KORZEN, "skille"))):
+        glowa = czytaj("skille/%s/SKILL.md" % s).split("---")[1]
+        sprawdz("name: %s\n" % s in glowa and "description:" in glowa, "%s: nagłówek czytelny dla obu asystentów" % s, glowa)
+    st = czytaj("START.md")
+    sprawdz(all(x in st for x in ("~/.agents/skills/", "~/.claude/skills/", "AGENTS.md", "CHATGPT.md")),
+            "START.md prowadzi w Claude i w ChatGPT")
+    sprawdz(("## %s (" % czytaj("VERSION").strip()) in czytaj("CHANGELOG.md"), "VERSION ma wpis w CHANGELOG.md")
+
     print("\n%d/%d warunków spełnionych" % (sum(wyniki), len(wyniki)))
     sys.exit(0 if all(wyniki) else 1)
 

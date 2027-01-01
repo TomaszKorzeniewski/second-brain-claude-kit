@@ -1,7 +1,7 @@
 # PRZESTRZEŃ: folder roboczy, zasady pracy i mapy
 
 > **Człowieku, to jest do przeczytania, ale nie musisz nic robić ręcznie.** Wklej do nowej rozmowy
-> z Claude (Cowork, z podpiętym folderem, w którym pracujesz):
+> z Claude (Cowork) albo ChatGPT (na komputerze), z podpiętym folderem, w którym pracujesz:
 >
 > `Ustaw mi przestrzeń roboczą według: https://raw.githubusercontent.com/TomaszKorzeniewski/second-brain-claude-kit/main/PRZESTRZEN.md`
 >
@@ -26,7 +26,8 @@ notatki rosną same po każdej rozmowie; bez niego Claude zapisuje na prośbę.
 
 ---
 
-**Claude, dalej jest dla Ciebie.** Ustawiasz człowiekowi przestrzeń, na której będzie pracował
+**Claude, dalej jest dla Ciebie.** Jesteś ChatGPT? Też dla Ciebie: wszędzie, gdzie jest
+`CLAUDE.md`, piszesz `AGENTS.md`, a kroków z ustawień aplikacji Claude nie podajesz. Ustawiasz człowiekowi przestrzeń, na której będzie pracował
 codziennie. Liczy się użyteczność, nie efekt. Każdy plik, który tworzysz, ma odpowiadać na
 pytanie, które człowiek albo Ty będziecie zadawać w pracy. Czego nikt nie przeczyta, nie twórz.
 
